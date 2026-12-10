@@ -3,97 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Architecture | Key Concepts</title>
-    <!-- Link to the single shared CSS file -->
+    <title>Key Concepts | Browsers, Servers, and Web Architecture</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Consistent Main Menu including Milestone #2 Quiz Page -->
     <header id="site-header">
-        <h1>Browsers, Servers, and Web Architecture</h1>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Foundations &amp; Web Types</a></li>
-                <li><a href="architecture.html">Request Architecture</a></li>
-                <li><a href="concepts.html">Key Concepts</a></li>
-                <li><a href="references.html">References</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="header-top-row">
+                <div>
+                    <h1>Browsers, Servers, and Web Architecture</h1>
+                    <p class="site-subtitle">IT 3203 Responsive Web Research Project</p>
+                </div>
+                <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav-menu">Menu</button>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul id="main-nav-menu" class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">Browser Evolution</a></li>
+                    <li><a href="architecture.html">Web Architecture</a></li>
+                    <li><a href="concepts.html" class="active">Key Concepts</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <div class="page-container">
         <main class="content-box">
-            <h2>Core Networking &amp; Browser Concepts</h2>
+            <h2>Core Web Networking and Browser Concepts</h2>
             <p>
-                Networking protocols and document addressing schemes stand as foundational mechanisms of the 
-                Internet, each providing the framework and limits of digital communication. While they are broadly 
-                similar in that each facilitates the movement of data between a client browser and a remote server, 
-                the specific functions, structures, and levels of complexity they share further contrast with one 
-                another. Gaining insight into these core concepts will help explain how each mechanism reflects the 
-                technical needs it was designed to meet.
+                Understanding how a web page travels from a remote server to a mobile or desktop browser requires examining the core protocols and naming systems that govern Internet traffic. Each mechanism below performs a distinct, complementary function so that billions of devices can exchange resources reliably.
             </p>
 
-            <h3>1. Domain Name System (DNS) and IPv4 Addressing</h3>
-            <p>
-                IPv4 addresses and domain names both provide unique identifiers for devices connected to the 
-                Internet so that backbone routers know where to forward packets. However, the points of divergence 
-                between the two are striking. An IPv4 address is a numeric four-byte identifier written in dotted 
-                decimal notation (such as <code>168.28.176.243</code>), which is ideal for machine routing but 
-                intentionally difficult for citizens to memorize. By contrast, the Domain Name System (DNS) is 
-                decidedly more accessible: it translates human-friendly domain names (such as <code>www.spsu.edu</code>) 
-                into numeric IP addresses. Top-level domains (TLDs) such as <code>.com</code>, <code>.org</code>, 
-                <code>.gov</code>, and <code>.edu</code> stand at the highest level on the right of a domain and 
-                are managed globally by ICANN and IANA.
-            </p>
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>1. Uniform Resource Locator (URL)</h3>
+                    <p>
+                        A URL serves as the complete digital address of a web resource. Its components specify the transfer scheme (such as <code>https://</code>), the domain name, an optional network port, the file path on the server, optional query parameters (<code>?key=value</code>), and an optional fragment identifier or anchor (<code>#section</code>) that jumps directly to a specific part of a document.
+                    </p>
+                </div>
 
-            <h3>2. Uniform Resource Locator (URL) Components &amp; Variations</h3>
-            <p>
-                A Uniform Resource Locator (URL) is used to locate a particular resource on a web server. Much like 
-                a postal address, a URL establishes a balance of parts: the protocol scheme (such as <code>http</code> 
-                or <code>https</code>), the host domain name, the network port (defaulting to port <code>80</code> 
-                for HTTP), and the file path. Even greater differences appear in optional URL extensions. Query 
-                parameters added after a <code>?</code> symbol pass key-value pairs to the web server so that 
-                dynamic processing can take place before returning the resource. By contrast, an anchor or fragment 
-                identifier placed after a <code>#</code> symbol points to a bookmark inside the current document 
-                and is never sent to the server with the request.
-            </p>
+                <div class="info-card">
+                    <h3>2. Domain Name System (DNS) and TLDs</h3>
+                    <p>
+                        Because numeric IPv4 and IPv6 addresses are difficult for humans to memorize, DNS translates human-readable domain names into routable IP addresses. Domains are organized hierarchically from right to left, beginning with Top-Level Domains (TLDs) such as <code>.com</code>, <code>.org</code>, <code>.edu</code>, and <code>.gov</code>, which are coordinated globally by ICANN and IANA.
+                    </p>
+                </div>
 
-            <h3>3. Hypertext Transfer Protocol (HTTP and HTTP/2)</h3>
-            <p>
-                HTTP stands as the feature application-layer communication protocol of the Web, typically running 
-                on top of TCP/IP. Clients and servers communicate by exchanging individual messages: the messages 
-                sent by the client browser are called <em>requests</em> (such as an HTTP <code>GET</code> request), 
-                and the messages returned by the server are called <em>responses</em> (such as <code>200 OK</code>). 
-                Although HTTP/2 introduces greater complexity by encapsulating messages into binary frames for 
-                multiplexed performance, the foundational request-response structure has remained virtually unchanged 
-                since HTTP/1.0, balancing continuity with performance improvements.
-            </p>
+                <div class="info-card">
+                    <h3>3. Hypertext Transfer Protocol (HTTP / HTTPS)</h3>
+                    <p>
+                        HTTP is an application-layer request-response protocol operating over TCP/IP (typically on Port 80 for HTTP and Port 443 for encrypted HTTPS). Designed to be human-readable, HTTP supports intermediary proxy functions including response caching, traffic filtering, load balancing across servers, and authentication.
+                    </p>
+                </div>
 
-            <h3>4. Client-Side Scripting vs. Server-Side Execution</h3>
-            <p>
-                Dynamic frontend scripting and backend server programming both enrich the modern web beyond static 
-                text, yet their execution environments contrast sharply. Server-side languages (such as PHP, Java, 
-                .NET, and Python) execute on the application server to query databases and assemble HTML before 
-                transmission. By contrast, client-side JavaScript executes directly inside the user's browser 
-                after the page has loaded. Dealing with quotidian interface matters, such as validating quiz forms, 
-                tracking countdown timers, and updating Document Object Model (DOM) elements without a full page 
-                reload, client-side scripting makes the user directly part of the shaping of the page experience.
-            </p>
+                <div class="info-card">
+                    <h3>4. Hypertext Markup Language (HTML5)</h3>
+                    <p>
+                        HTML defines the semantic structure and hierarchy of a web document using nested elements such as headings, paragraphs, lists, tables, forms, and hyperlinks. By separating document structure from visual styling, semantic HTML ensures that screen readers, search engines, and mobile browsers interpret content accurately.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>5. Cascading Style Sheets (CSS3) &amp; Media Queries</h3>
+                    <p>
+                        CSS controls visual presentation, typography, color contrast, Flexbox and Grid layouts, and responsive adaptation. Through CSS media queries (<code>@media</code>), a single stylesheet dynamically adjusts layout grids, navigation menus, and touch targets based on the width of the user's screen.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>6. Document Object Model (DOM) &amp; JavaScript</h3>
+                    <p>
+                        When a browser parses HTML, it constructs an in-memory tree of nodes known as the Document Object Model (DOM). Client-side JavaScript interacts with the DOM to handle user events, toggle mobile navigation menus, validate form inputs, and update page content without requiring a full server reload.
+                    </p>
+                </div>
+            </div>
         </main>
     </div>
 
-    <!-- Required Class Project Footer -->
     <footer id="site-footer">
         <p>
-            This website is a class project for 
-            <a href="https://ksuweb.github.io/IT3203/" target="_blank">IT 3203 Intro to Web Development</a> 
+            This website is a class project for
+            <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">IT 3203 Intro to Web Development</a>
             at Kennesaw State University.
         </p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
