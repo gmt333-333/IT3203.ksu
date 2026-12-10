@@ -3,106 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Architecture | References</title>
-    <!-- Link to the single shared CSS file -->
+    <title>References | Browsers, Servers, and Web Architecture</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Consistent Main Menu including Milestone #2 Quiz Page -->
     <header id="site-header">
-        <h1>Browsers, Servers, and Web Architecture</h1>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Foundations &amp; Web Types</a></li>
-                <li><a href="architecture.html">Request Architecture</a></li>
-                <li><a href="concepts.html">Key Concepts</a></li>
-                <li><a href="references.html">References</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="header-top-row">
+                <div>
+                    <h1>Browsers, Servers, and Web Architecture</h1>
+                    <p class="site-subtitle">IT 3203 Responsive Web Research Project</p>
+                </div>
+                <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav-menu">Menu</button>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul id="main-nav-menu" class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">Browser Evolution</a></li>
+                    <li><a href="architecture.html">Web Architecture</a></li>
+                    <li><a href="concepts.html">Key Concepts</a></li>
+                    <li><a href="references.html" class="active">References</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <div class="page-container">
         <main class="content-box">
-            <h2>References &amp; Additional Learning Resources</h2>
+            <h2>References and Learning Resources</h2>
             <p>
-                Academic specifications and developer documentation stand as foundational resources for web 
-                development, each providing the theoretical framework and practical implementation guides for 
-                modern browsers. While formal standards bodies establish long-term protocol stability, interactive 
-                documentation portals deal with quotidian coding matters that touch the work of developers most 
-                immediately. Together, these sources give evidence of how web standards balance continuity with 
-                ongoing technological evolution.
+                The research presented across this website draws upon authoritative web standards documentation, networking references, and foundational web engineering texts. Each resource below provides further technical depth on browser rendering, HTTP protocols, domain resolution, and responsive web design.
             </p>
 
-            <h3>Primary Course &amp; Technical References</h3>
+            <h3>Primary Standards and Technical Documentation</h3>
             <ul>
                 <li>
-                    Connolly, R., &amp; Hoar, R. (2021). <em>Fundamentals of Web Development</em> (Chapter 1: How the Web Works). 
-                    <a href="http://www.slideshare.net/randyconnolly/chapter01-presentation-16514220" target="_blank">http://www.slideshare.net/randyconnolly/chapter01-presentation-16514220</a>
+                    Connolly, R., &amp; Hoar, R. (2018). <em>Fundamentals of Web Development</em> (2nd ed.). Pearson.
+                    <a href="http://www.slideshare.net/randyconnolly/chapter01-presentation-16514220" target="_blank" rel="noopener noreferrer">http://www.slideshare.net/randyconnolly/chapter01-presentation-16514220</a>
                 </li>
                 <li>
-                    Internet Engineering Task Force (IETF). (2022). <em>RFC 9110: HTTP Semantics</em>. 
-                    <a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank">https://www.rfc-editor.org/rfc/rfc9110.html</a>
+                    MDN Web Docs. (2025). <em>How the web works</em>. Mozilla Corporation.
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works</a>
                 </li>
                 <li>
-                    MDN Web Docs. (2025). <em>How the web works: Learn web development</em>. Mozilla Corporation. 
-                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works" target="_blank">https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works</a>
+                    MDN Web Docs. (2025). <em>Overview of HTTP</em>. Mozilla Corporation.
+                    <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview</a>
                 </li>
                 <li>
-                    MDN Web Docs. (2025). <em>Overview of HTTP</em>. Mozilla Corporation. 
-                    <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview</a>
+                    MDN Web Docs. (2025). <em>What is a URL?</em> Mozilla Corporation.
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL</a>
                 </li>
                 <li>
-                    MDN Web Docs. (2025). <em>What is a URL?: Learn web development</em>. Mozilla Corporation. 
-                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL" target="_blank">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL</a>
+                    MDN Web Docs. (2025). <em>What are hyperlinks?</em> Mozilla Corporation.
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_are_hyperlinks" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_are_hyperlinks</a>
                 </li>
                 <li>
-                    MDN Web Docs. (2025). <em>What is a web server?: Learn web development</em>. Mozilla Corporation. 
-                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server" target="_blank">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server</a>
+                    MDN Web Docs. (2025). <em>What is a web server?</em> Mozilla Corporation.
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server</a>
                 </li>
                 <li>
-                    MDN Web Docs. (2025). <em>What are hyperlinks?: Learn web development</em>. Mozilla Corporation. 
-                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_are_hyperlinks" target="_blank">https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_are_hyperlinks</a>
-                </li>
-                <li>
-                    MDN Web Docs. (2025). <em>Introduction to the server side</em>. Mozilla Corporation. 
-                    <a href="https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction" target="_blank">https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Introduction</a>
-                </li>
-                <li>
-                    Tali Garsiel &amp; Paul Irish. (2011). <em>How Browsers Work: Behind the scenes of modern web browsers</em>. Web.dev. 
-                    <a href="https://web.dev/articles/howbrowserswork" target="_blank">https://web.dev/articles/howbrowserswork</a>
+                    MDN Web Docs. (2025). <em>Responsive design</em>. Mozilla Corporation.
+                    <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design" target="_blank" rel="noopener noreferrer">https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design</a>
                 </li>
             </ul>
 
-            <h3>Addressing &amp; Governance Bodies</h3>
+            <h3>Historical and Infrastructure References</h3>
             <ul>
                 <li>
-                    Internet Corporation for Assigned Names and Numbers (ICANN): 
-                    <a href="http://www.icann.org" target="_blank">http://www.icann.org</a>
+                    Computer History Museum. (2024). <em>Where the Web Was Born: Tim Berners-Lee and CERN</em>.
+                    <a href="https://www.computerhistory.org/revolution/the-web/20/intro" target="_blank" rel="noopener noreferrer">https://www.computerhistory.org/revolution/the-web/20/intro</a>
                 </li>
                 <li>
-                    Internet Assigned Numbers Authority (IANA): 
-                    <a href="http://www.iana.org" target="_blank">http://www.iana.org</a>
+                    Cloudflare Learning Center. (2024). <em>What is DNS? How Domain Name System works</em>.
+                    <a href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener noreferrer">https://www.cloudflare.com/learning/dns/what-is-dns/</a>
                 </li>
                 <li>
-                    Computer History Museum, <em>Revolution: The World Wide Web</em>: 
-                    <a href="https://www.computerhistory.org/revolution/the-web/20/intro" target="_blank">https://www.computerhistory.org/revolution/the-web/20/intro</a>
+                    web.dev (Google Chrome Developers). (2024). <em>How browsers work</em>.
+                    <a href="https://web.dev/articles/howbrowserswork" target="_blank" rel="noopener noreferrer">https://web.dev/articles/howbrowserswork</a>
                 </li>
             </ul>
         </main>
     </div>
 
-    <!-- Required Class Project Footer -->
     <footer id="site-footer">
         <p>
-            This website is a class project for 
-            <a href="https://ksuweb.github.io/IT3203/" target="_blank">IT 3203 Intro to Web Development</a> 
+            This website is a class project for
+            <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">IT 3203 Intro to Web Development</a>
             at Kennesaw State University.
         </p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
