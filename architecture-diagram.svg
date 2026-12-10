@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img" aria-label="Diagram comparing static file retrieval and dynamic web request-response cycles">
+  <rect width="820" height="340" fill="#f8fafc" rx="10" />
+  <text x="410" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#0b2545" text-anchor="middle">
+    Client-Server HTTP Request Cycle: Static vs. Dynamic Web Architecture
+  </text>
+
+  
+  <rect x="30" y="75" width="190" height="210" rx="8" fill="#0b2545" />
+  <text x="125" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Client Web Browser</text>
+  <text x="125" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">1. Resolves URL via DNS</text>
+  <text x="125" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">2. Sends HTTP GET Request</text>
+  <text x="125" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">3. Parses HTML, CSS, JS</text>
+  <text x="125" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#fdbb30" text-anchor="middle">4. Renders DOM to Screen</text>
+
+  
+  <line x1="225" y1="140" x2="335" y2="140" stroke="#1d4ed8" stroke-width="3" />
+  <polygon points="335,134 347,140 335,146" fill="#1d4ed8" />
+  <text x="285" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="middle">HTTP Request</text>
+
+  <line x1="347" y1="215" x2="237" y2="215" stroke="#15803d" stroke-width="3" />
+  <polygon points="237,209 225,215 237,221" fill="#15803d" />
+  <text x="285" y="203" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">HTTP 200 HTML</text>
+
+  
+  <rect x="350" y="75" width="195" height="210" rx="8" fill="#13315c" />
+  <text x="447" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">Web Server</text>
+  <text x="447" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Static Path (.html / .css):</text>
+  <text x="447" y="165" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#fdbb30" text-anchor="middle">Reads file directly from disk</text>
+  <text x="447" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Dynamic Path (.php / .py):</text>
+  <text x="447" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#fdbb30" text-anchor="middle">Forwards to App Server</text>
+
+  
+  <line x1="550" y1="150" x2="610" y2="150" stroke="#b45309" stroke-width="3" />
+  <polygon points="610,144 622,150 610,156" fill="#b45309" />
+  <line x1="622" y1="205" x2="562" y2="205" stroke="#b45309" stroke-width="3" />
+  <polygon points="562,199 550,205 562,211" fill="#b45309" />
+
+  
+  <rect x="625" y="75" width="165" height="210" rx="8" fill="#1e293b" />
+  <text x="707" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">App &amp; Data Tier</text>
+  <text x="707" y="148" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Executes server scripts</text>
+  <text x="707" y="175" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1" text-anchor="middle">Queries SQL / JSON data</text>
+  <text x="707" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#fdbb30" text-anchor="middle">Assembles HTML at</text>
+  <text x="707" y="223" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#fdbb30" text-anchor="middle">run time (on the fly)</text>
+</svg>
