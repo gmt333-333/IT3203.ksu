@@ -3,73 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Architecture &amp; Browsers | Home</title>
-    <!-- Link to the single shared CSS file -->
+    <title>Browsers, Servers, and Web Architecture | Home</title>
+    <!-- Single shared external CSS stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Main Site Header & Consistent Navigation Menu -->
+    <!-- Consistent Responsive Header and Site Menu -->
     <header id="site-header">
-        <h1>Browsers, Servers, and Web Architecture</h1>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Foundations &amp; Web Types</a></li>
-                <li><a href="architecture.html">Request Architecture</a></li>
-                <li><a href="concepts.html">Key Concepts</a></li>
-                <li><a href="references.html">References</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="header-top-row">
+                <div>
+                    <h1>Browsers, Servers, and Web Architecture</h1>
+                    <p class="site-subtitle">IT 3203 Responsive Web Research Project</p>
+                </div>
+                <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav-menu">Menu</button>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul id="main-nav-menu" class="nav-menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="history.html">Browser Evolution</a></li>
+                    <li><a href="architecture.html">Web Architecture</a></li>
+                    <li><a href="concepts.html">Key Concepts</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- Flexbox Page Layout Container -->
+    <!-- Main Responsive Layout Container -->
     <div class="page-container">
         <main class="content-box">
-            <h2>Abstract &amp; Overview</h2>
+            <h2>Overview of Web Browsers and Web Architecture</h2>
             <p>
-                Web browsers and web servers stand as foundational components of the World Wide Web, each providing 
-                the framework for network communication and information exchange. While they are broadly similar in 
-                that each relies on common networking protocols and markup standards, the functions, workloads, and 
-                levels of processing complexity they perform contrast with one another. This is because of the 
-                different roles each component performs with respect to client-server architecture. One of the 
-                clearest contrasts in web development comes out in how simple static websites and complex dynamic 
-                websites operate, showing different levels of versatility and resource assembly. Gaining insight 
-                into these similarities and differences will help explain how each web architecture reflects the 
-                technical needs it was designed to meet.
+                Client web browsers and remote web servers stand as foundational components of the World Wide Web, each providing the framework and limits of digital communication. While they are broadly similar in that each relies on open networking standards and structured text protocols, the purposes, workloads, and levels of processing complexity they share further contrast with one another. This is because of the different functions each component performs with respect to client-server architecture. One of the clearest contrasts in modern web engineering comes out in how simple static websites and complex dynamic web applications operate, showing different levels of versatility, speed, and user involvement. Gaining insight into these similarities and differences will help explain how each architectural model reflects the computing needs it was designed to meet.
+            </p>
+            <p>
+                Both browsers and servers operate within the boundaries established by TCP/IP networking, the Domain Name System (DNS), and the Hypertext Transfer Protocol (HTTP). The client browser was developed to complement the web server by translating raw markup and style declarations into an accessible visual interface on desktop monitors, tablets, and smartphones alike.
             </p>
 
-            <h3>Key Terms Covered in This Project</h3>
-            <ul>
-                <li>Client/Server (C/S) Architecture</li>
-                <li>Transmission Control Protocol / Internet Protocol (TCP/IP)</li>
-                <li>Domain Name System (DNS) and Top-Level Domains (TLDs)</li>
-                <li>Uniform Resource Locator (URL) and Hyperlinks</li>
-                <li>Hypertext Transfer Protocol (HTTP and HTTPS)</li>
-                <li>Hypertext Markup Language (HTML) and Browser Rendering</li>
-            </ul>
+            <h3>Project Structure and Navigation Guide</h3>
+            <div class="card-grid">
+                <div class="info-card">
+                    <h3>1. Browser Evolution &amp; Standards</h3>
+                    <p>Examines the transition from early hypertext clients such as WorldWideWeb and NCSA Mosaic to modern multi-process browsers.</p>
+                    <p><a href="history.html">Explore Browser Evolution</a></p>
+                </div>
+                <div class="info-card">
+                    <h3>2. Static vs. Dynamic Architecture</h3>
+                    <p>Contrasts design-time static document delivery with run-time server-side assembly, databases, and client-side scripting.</p>
+                    <p><a href="architecture.html">Explore Web Architecture</a></p>
+                </div>
+                <div class="info-card">
+                    <h3>3. Core Networking &amp; Web Concepts</h3>
+                    <p>Defines six foundational technologies: URLs, DNS and Top-Level Domains, HTTP/HTTPS, HTML, CSS, and client-server routing.</p>
+                    <p><a href="concepts.html">Review Key Concepts</a></p>
+                </div>
+                <div class="info-card">
+                    <h3>4. Interactive Self-Assessment Quiz</h3>
+                    <p>Tests comprehension through ten timed questions featuring fill-in-the-blank, single-choice, and multi-selection controls.</p>
+                    <p><a href="quiz.html">Take the Self-Assessment Quiz</a></p>
+                </div>
+            </div>
 
-            <h3>Table of Contents</h3>
-            <ol>
-                <li><a href="history.html">Foundations of the Web: Static vs. Dynamic Systems</a></li>
-                <li><a href="architecture.html">Client-Server Architecture &amp; Request Cycles</a></li>
-                <li><a href="concepts.html">Six Core Web Networking &amp; Browser Concepts</a></li>
-                <li><a href="references.html">References &amp; Additional Learning Resources</a></li>
-                <li><a href="about.html">About the Author &amp; Class Project</a></li>
-            </ol>
+            <h3>Core Research Questions Addressed</h3>
+            <ul>
+                <li>How do Tim Berners-Lee's three pillars (URL, HTTP, and HTML) establish a shared communication baseline across all web platforms?</li>
+                <li>Why do static websites favor speed and simplicity, whereas dynamic web applications prioritize interactivity and database integration?</li>
+                <li>What advantages and disadvantages emerge when web standards and browser capabilities evolve rapidly over time?</li>
+            </ul>
         </main>
     </div>
 
     <!-- Required Class Project Footer -->
     <footer id="site-footer">
         <p>
-            This website is a class project for 
-            <a href="https://ksuweb.github.io/IT3203/" target="_blank">IT 3203 Intro to Web Development</a> 
+            This website is a class project for
+            <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">IT 3203 Intro to Web Development</a>
             at Kennesaw State University.
         </p>
     </footer>
 
+    <!-- Single shared external JavaScript file -->
+    <script src="script.js"></script>
 </body>
 </html>
