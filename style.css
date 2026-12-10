@@ -1,342 +1,536 @@
+/* ==========================================================================
+   IT 3203 Project Milestone #3 - Single External Stylesheet (style.css)
+   Author: George Miley
+   Description: Responsive and mobile-friendly styles across 7 HTML pages,
+   including breakpoints for desktop (>900px), tablet (<=900px), and
+   smartphone (<=600px) viewports.
+   ========================================================================== */
 
-
-/* Element Selectors */
-body {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 16px;
-    line-height: 1.65;
-    color: #222222;
-    background-color: #f4f6f9;
+/* 1. Global Reset & Base Box Sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-h1, h2, h3 {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    color: #003366;
-    margin-top: 1.2em;
-    margin-bottom: 0.5em;
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
 }
 
-p, li {
-    margin-bottom: 0.75em;
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    color: #1f2937;
+    background-color: #f4f6f9;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-a {
-    color: #003366;
-    text-decoration: underline;
-}
-
-/* Required Link Hover Effect */
-a:hover {
-    color: #b37400;
-    text-decoration: none;
-}
-
-code {
-    font-family: Consolas, "Courier New", monospace;
-    background-color: #eef2f7;
-    padding: 2px 5px;
-    border-radius: 3px;
-}
-
-/* Table Styling */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    background-color: #ffffff;
-}
-
-th, td {
-    border: 1px solid #cbd5e1;
-    padding: 10px 12px;
-    text-align: left;
-}
-
-th {
-    background-color: #003366;
-    color: #ffffff;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-}
-
-tr:nth-child(even) {
-    background-color: #f8fafc;
-}
-
-/* ID Selectors */
+/* 2. Header & Responsive Site Navigation Menu */
 #site-header {
-    background-color: #003366;
+    background-color: #0b2545;
     color: #ffffff;
-    padding: 20px 15px 0 15px;
-    border-bottom: 4px solid #f0b323;
-    text-align: center;
+    border-bottom: 4px solid #fdbb30;
+    padding: 1rem 0;
+}
+
+.header-inner {
+    width: 92%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
 }
 
 #site-header h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
     color: #ffffff;
-    margin: 0 0 15px 0;
-    font-size: 1.85rem;
 }
 
-#site-footer {
-    background-color: #002244;
-    color: #ffffff;
-    text-align: center;
-    padding: 16px;
-    margin-top: 40px;
-    border-top: 3px solid #f0b323;
+.site-subtitle {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+}
+
+/* Mobile Menu Toggle Button (Hidden on Desktop, Shown on Tablet/Mobile) */
+.menu-toggle {
+    display: none;
+    background-color: #fdbb30;
+    color: #0b2545;
+    border: none;
+    border-radius: 6px;
+    padding: 0.55rem 0.9rem;
     font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
 }
 
-#site-footer a {
-    color: #f0b323;
-    font-weight: bold;
+.menu-toggle:hover,
+.menu-toggle:focus {
+    background-color: #fcd34d;
+    outline: 2px solid #ffffff;
 }
 
-#site-footer a:hover {
-    color: #ffffff;
-}
-
-/* Class Selectors & Flexbox Layout */
 .nav-menu {
+    list-style: none;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    background-color: #002855;
+    gap: 0.45rem;
 }
 
-.nav-menu li {
-    margin: 0;
-}
-
-.nav-menu a {
+.nav-menu li a {
     display: block;
     color: #ffffff;
     text-decoration: none;
-    font-family: "Segoe UI", Tahoma, sans-serif;
     font-weight: 600;
-    padding: 12px 18px;
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.95rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.08);
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-menu a:hover {
-    background-color: #f0b323;
-    color: #002244;
+.nav-menu li a:hover,
+.nav-menu li a:focus {
+    background-color: #fdbb30;
+    color: #0b2545;
 }
 
+.nav-menu li a.active {
+    background-color: #ffffff;
+    color: #0b2545;
+}
+
+/* 3. Overall Responsive Page Layout */
 .page-container {
-    display: flex;
-    justify-content: center;
-    padding: 28px 16px;
+    width: 92%;
+    max-width: 1120px;
+    margin: 1.75rem auto;
+    flex: 1;
 }
 
 .content-box {
     background-color: #ffffff;
-    max-width: 900px;
-    width: 100%;
-    padding: 32px 36px;
-    border: 1px solid #d8e0e8;
-    border-radius: 6px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid #dbe2ea;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
-/* ==========================================================================
-   Milestone #2: Dynamic Quiz Form & Diagnostic Result Styles
-   ========================================================================== */
+.content-box h2 {
+    color: #0b2545;
+    font-size: 1.65rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 2px solid #e2e8f0;
+}
 
-.timer-box {
+.content-box h3 {
+    color: #13315c;
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.65rem;
+}
+
+.content-box p {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.content-box ul,
+.content-box ol {
+    margin: 0.75rem 0 1.25rem 1.5rem;
+}
+
+.content-box li {
+    margin-bottom: 0.45rem;
+}
+
+.content-box a {
+    color: #1d4ed8;
+    text-decoration: underline;
+    word-break: break-word;
+}
+
+.content-box a:hover {
+    color: #0b2545;
+}
+
+/* Responsive Two-Column Card Grid for Key Concepts & Overview Cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    margin: 1.25rem 0;
+}
+
+.info-card {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0b2545;
+    border-radius: 6px;
+    padding: 1.2rem;
+}
+
+.info-card h3 {
+    margin-top: 0;
+    font-size: 1.12rem;
+}
+
+/* 4. Responsive Images & Figures */
+.figure-box {
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.figure-box img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.figure-caption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: #475569;
+    font-style: italic;
+}
+
+/* 5. Responsive Tables */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.25rem 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 580px;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    padding: 0.8rem 0.95rem;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+    vertical-align: top;
+}
+
+thead th {
+    background-color: #0b2545;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* 6. Responsive & Touch-Friendly Quiz Form Controls */
+.quiz-status-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #eef4fb;
-    border: 2px solid #003366;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background-color: #eef2ff;
+    border: 1px solid #c7d2fe;
     border-radius: 6px;
-    padding: 12px 18px;
-    margin: 20px 0;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    font-size: 1.05rem;
+    padding: 0.9rem 1.15rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: #1e1b4b;
 }
 
-.timer-expired {
-    background-color: #fef2f2;
-    border-color: #dc2626;
-    color: #991b1b;
-}
-
-.question-card {
+.quiz-fieldset {
     border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 18px 22px;
-    margin-bottom: 22px;
-    background-color: #fafbfc;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    background-color: #f8fafc;
 }
 
-.question-card legend {
-    font-family: "Segoe UI", Tahoma, sans-serif;
+.quiz-fieldset legend {
     font-weight: 700;
-    color: #003366;
-    padding: 0 8px;
+    color: #0b2545;
+    padding: 0 0.5rem;
     font-size: 1.05rem;
 }
 
 .question-prompt {
-    margin-top: 6px;
-    margin-bottom: 14px;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #0f172a;
 }
 
-.visually-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 6px;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-}
-
-.text-input {
+.text-input-control {
     width: 100%;
-    max-width: 420px;
-    padding: 10px 12px;
+    max-width: 480px;
+    padding: 0.7rem 0.85rem;
     font-size: 1rem;
-    border: 1px solid #94a3b8;
-    border-radius: 4px;
-    box-sizing: border-box;
+    border: 2px solid #94a3b8;
+    border-radius: 6px;
+    background-color: #ffffff;
+    min-height: 44px;
 }
 
-.text-input:focus {
+.text-input-control:focus {
+    border-color: #0b2545;
     outline: none;
-    border-color: #003366;
-    box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.15);
 }
 
 .option-label {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    padding: 8px 10px;
-    margin-bottom: 6px;
-    border-radius: 4px;
+    gap: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0.5rem;
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    min-height: 44px;
 }
 
 .option-label:hover {
-    background-color: #eef2f7;
+    background-color: #f1f5f9;
+    border-color: #64748b;
 }
 
 .option-label input[type="radio"],
 .option-label input[type="checkbox"] {
-    margin-top: 5px;
-    transform: scale(1.15);
+    width: 20px;
+    height: 20px;
+    margin-top: 0.15rem;
+    flex-shrink: 0;
+    cursor: pointer;
 }
 
 .quiz-actions {
     display: flex;
-    gap: 16px;
-    margin-top: 24px;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .btn-primary,
 .btn-secondary {
-    font-family: "Segoe UI", Tahoma, sans-serif;
+    padding: 0.8rem 1.5rem;
     font-size: 1rem;
-    font-weight: 600;
-    padding: 12px 24px;
-    border-radius: 5px;
-    cursor: pointer;
+    font-weight: 700;
+    border-radius: 6px;
     border: none;
-    transition: background-color 0.2s ease;
+    cursor: pointer;
+    min-height: 48px;
 }
 
 .btn-primary {
-    background-color: #003366;
+    background-color: #0b2545;
     color: #ffffff;
 }
 
 .btn-primary:hover {
-    background-color: #002244;
-}
-
-.btn-primary:disabled {
-    background-color: #94a3b8;
-    cursor: not-allowed;
+    background-color: #13315c;
 }
 
 .btn-secondary {
-    background-color: #f0b323;
-    color: #002244;
+    background-color: #e2e8f0;
+    color: #0f172a;
+    border: 1px solid #94a3b8;
 }
 
 .btn-secondary:hover {
-    background-color: #d99f18;
+    background-color: #cbd5e1;
 }
 
-/* Color-Coded Results & Feedback Styling */
-.hidden {
+/* Quiz Results & Color-Coded Feedback */
+.results-summary {
     display: none;
+    margin-top: 1.75rem;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
 }
 
-.results-panel {
-    border: 2px solid #003366;
-    border-radius: 6px;
-    padding: 20px 24px;
-    margin-bottom: 28px;
-    background-color: #ffffff;
-}
-
-.summary-banner {
-    padding: 16px 20px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-    font-family: "Segoe UI", Tahoma, sans-serif;
-}
-
-.status-pass {
+.results-summary.pass {
+    display: block;
     background-color: #ecfdf5;
-    border: 2px solid #16a34a;
-    color: #065f46;
+    border-color: #10b981;
+    color: #064e3b;
 }
 
-.status-fail {
+.results-summary.fail {
+    display: block;
     background-color: #fef2f2;
-    border: 2px solid #dc2626;
-    color: #991b1b;
+    border-color: #ef4444;
+    color: #7f1d1d;
 }
 
-.text-pass {
-    color: #15803d;
-    font-weight: 700;
-}
-
-.text-fail {
-    color: #b91c1c;
-    font-weight: 700;
-}
-
-.result-headline {
-    font-size: 1.2rem;
-    margin-top: 0;
-}
-
-.breakdown-item,
 .question-feedback {
-    padding: 12px 16px;
-    border-radius: 5px;
-    margin-top: 12px;
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
     font-size: 0.95rem;
+    font-weight: 600;
 }
 
-.result-correct {
-    background-color: #f0fdf4;
-    border-left: 5px solid #16a34a;
+.question-feedback.correct {
+    display: block;
+    background-color: #dcfce7;
+    border-left: 4px solid #16a34a;
     color: #14532d;
 }
 
-.result-incorrect {
-    background-color: #fef2f2;
-    border-left: 5px solid #dc2626;
+.question-feedback.incorrect {
+    display: block;
+    background-color: #fee2e2;
+    border-left: 4px solid #dc2626;
     color: #7f1d1d;
+}
+
+/* 7. Consistent Class Project Footer */
+#site-footer {
+    background-color: #0b2545;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 1.25rem 1rem;
+    margin-top: auto;
+    border-top: 3px solid #fdbb30;
+    font-size: 0.92rem;
+}
+
+#site-footer a {
+    color: #fdbb30;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   MEDIA QUERY 1: Tablet & Medium Viewports (Max Width: 900px)
+   Adapts grid columns and navigation spacing for mid-sized screens.
+   ========================================================================== */
+@media screen and (max-width: 900px) {
+    .header-inner,
+    .page-container {
+        width: 94%;
+    }
+
+    #site-header h1 {
+        font-size: 1.35rem;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content-box {
+        padding: 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   MEDIA QUERY 2: Smartphone & Small Viewports (Max Width: 600px)
+   Applies mobile-first best practices: collapsible vertical menu,
+   single-column stacking, full-width touch buttons, and readable text.
+   ========================================================================== */
+@media screen and (max-width: 600px) {
+    #site-header h1 {
+        font-size: 1.18rem;
+        line-height: 1.3;
+    }
+
+    .site-subtitle {
+        font-size: 0.85rem;
+    }
+
+    /* Show mobile menu toggle button and collapse nav links by default */
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 0.35rem;
+        margin-top: 0.5rem;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-menu li a {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+
+    .page-container {
+        width: 96%;
+        margin: 1rem auto;
+    }
+
+    .content-box {
+        padding: 1.15rem;
+        border-radius: 6px;
+    }
+
+    .content-box h2 {
+        font-size: 1.35rem;
+    }
+
+    .content-box h3 {
+        font-size: 1.12rem;
+    }
+
+    /* Full-width form inputs and stacked action buttons on smartphones */
+    .text-input-control {
+        max-width: 100%;
+    }
+
+    .quiz-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 0.6rem 0.7rem;
+        font-size: 0.9rem;
+    }
 }
