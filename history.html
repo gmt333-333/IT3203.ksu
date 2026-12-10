@@ -3,117 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Architecture | Foundations &amp; Web Types</title>
-    <!-- Link to the single shared CSS file -->
+    <title>Browser Evolution | Browsers, Servers, and Web Architecture</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Consistent Main Menu across all 6 pages -->
     <header id="site-header">
-        <h1>Browsers, Servers, and Web Architecture</h1>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Foundations &amp; Web Types</a></li>
-                <li><a href="architecture.html">Request Architecture</a></li>
-                <li><a href="concepts.html">Key Concepts</a></li>
-                <li><a href="references.html">References</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="header-top-row">
+                <div>
+                    <h1>Browsers, Servers, and Web Architecture</h1>
+                    <p class="site-subtitle">IT 3203 Responsive Web Research Project</p>
+                </div>
+                <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav-menu">Menu</button>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul id="main-nav-menu" class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html" class="active">Browser Evolution</a></li>
+                    <li><a href="architecture.html">Web Architecture</a></li>
+                    <li><a href="concepts.html">Key Concepts</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- Flexbox Page Container -->
     <div class="page-container">
         <main class="content-box">
-            <h2>Foundations of the Web: Static vs. Dynamic Systems</h2>
+            <h2>Evolution of Web Browsers and Open Standards</h2>
             <p>
-                Back in 1989, Tim Berners-Lee, the inventor of the Web, spoke of the three pillars on which the 
-                World Wide Web stands: the Uniform Resource Locator (URL) to keep track of web documents, the 
-                Hypertext Transfer Protocol (HTTP) to find and transfer documents, and Hypertext Markup Language 
-                (HTML) to format documents with embedded hyperlinks. Both simple static websites and complex 
-                dynamic websites provide for these three foundational pillars so that browsers and servers can 
-                communicate effectively. Both protect the integrity of data delivery over the Internet by relying 
-                on underlying network protocols. These similarities are not surprising because all web applications 
-                must fall within the broader communication standards expressed in client-server architecture.
+                First-generation web browsers and contemporary multi-process browsers stand as defining milestones in computing history, each providing the interface through which citizens access digital information. Both eras provide for domain name resolution, HTTP message exchange, and HTML document rendering so that users can navigate interconnected resources seamlessly. These similarities are not surprising because every browser must operate within the broader communication principles established by Tim Berners-Lee in 1989: Uniform Resource Locators (URLs) to identify resources, HTTP to transfer documents, and HTML to structure hypertext.
+            </p>
+            <p>
+                However, the points of divergence between early and modern browsers are much more striking. Tim Berners-Lee's original 1990 client, WorldWideWeb, and early graphical browsers such as NCSA Mosaic were famously brief in their scope, built primarily to retrieve and display static text and inline images. Their core specifications were kept general so that broad adoption across disparate academic and research networks was possible. By contrast, modern browsers such as Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge are much larger and more detailed in their provisions, managing everything from just-in-time JavaScript compilation and hardware-accelerated graphics to strict process sandboxing. In other words, the extent of their engineering complexity reflects their different roles. Modern browsers deal with quotidian matters which touch the lives of citizens most immediately, such as online banking, healthcare portals, commerce, and education, and so their rendering engines tend to be comprehensive and frequently updated.
             </p>
 
-            <h3>Points of Divergence Between Static and Dynamic Web</h3>
+            <h3>The Browser Wars: Advantages and Disadvantages of Rapid Change</h3>
             <p>
-                However, the points of divergence between static and dynamic web systems are much more striking. 
-                A simple static website is famously straightforward, consisting primarily of pre-written HTML and 
-                CSS files with limited client scripting. The pages are authored at design time so that simple, small, 
-                and fast delivery is possible, and thus static architecture has remained relevant for personal and 
-                small business informational sites. By contrast, a dynamic website is much more complex and detailed 
-                in its provisions, integrating client-side CSS and JavaScript with server-side programming languages 
-                such as PHP, Java, .NET, and Python. In other words, the extent of the processing capability reflects 
-                their different roles. Dynamic web systems deal with quotidian matters which touch the lives of users 
-                most immediately—everything from e-commerce and web search engines to e-learning and social 
-                networking—and so their pages tend to be comprehensive and assembled on the fly at run time from 
-                databases, XML/JSON files, and executable programs.
+                Even greater differences are apparent in how web features were introduced during the Browser Wars of the late 1990s compared to modern standards governance. Although fierce commercial competition between Netscape Navigator and Microsoft Internet Explorer clearly allowed rapid feature expansion, this unregulated rivalry entailed advantages and disadvantages. The strengths were that competition made the Web more responsive to public needs and accelerated client-side capabilities, giving citizens the possibility to interact directly with dynamic scripts and multimedia. On the negative side, proprietary HTML tags and incompatible scripting extensions were often poorly standardized across competing browsers. More so, repeated vendor-specific changes threatened to render web development overly fragmented and undermine cross-platform stability in the long run.
+            </p>
+            <p>
+                Generally speaking, while early and modern browsers are similarly structured around HTTP and HTML, they reflect strong contrasts in security isolation, execution speed, and standards compliance. Stability is the hallmark of World Wide Web Consortium (W3C) and WHATWG specifications, while rapid innovation is highlighted in modern browser engines. Together, they give evidence of how the Web balances protocol continuity with technological change.
             </p>
 
-            <!-- Required HTML Table Element -->
-            <h3>Comparison of Simple/Static vs. Dynamic Web Architecture</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Feature</th>
-                        <th>Simple / Static Web</th>
-                        <th>Dynamic Web</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Overview</td>
-                        <td>Document-based (HTML files) with limited client scripting</td>
-                        <td>Advanced processing utilized across multiple client and server levels</td>
-                    </tr>
-                    <tr>
-                        <td>Technologies</td>
-                        <td>Client-side: HTML, CSS</td>
-                        <td>Client-side: CSS, JavaScript; Server-side: PHP, Java, .NET, Python</td>
-                    </tr>
-                    <tr>
-                        <td>Advantages</td>
-                        <td>Simple, small, and fast</td>
-                        <td>Functional and versatile</td>
-                    </tr>
-                    <tr>
-                        <td>Web Page Construction</td>
-                        <td>Authored at design time</td>
-                        <td>Assembled at run time (on the fly)</td>
-                    </tr>
-                    <tr>
-                        <td>Content Source</td>
-                        <td>Single source: HTML file</td>
-                        <td>Multiple sources: HTML, XML/JSON, databases, and executable programs</td>
-                    </tr>
-                    <tr>
-                        <td>Interaction Mode</td>
-                        <td>Click and read</td>
-                        <td>Rich interaction: type, choose, drag and drop, expand, draw, listen, speak</td>
-                    </tr>
-                    <tr>
-                        <td>Common Usage</td>
-                        <td>Personal and small business information publishing</td>
-                        <td>E-commerce, search engines, content publishing, e-learning, intranets</td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- Horizontally Scrollable Table Wrapper for Mobile Devices -->
+            <h3>Historical Progression of Major Web Browsers</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Browser</th>
+                            <th>Year</th>
+                            <th>Developer</th>
+                            <th>Primary Architectural Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>WorldWideWeb (Nexus)</td>
+                            <td>1990</td>
+                            <td>Tim Berners-Lee (CERN)</td>
+                            <td>Introduced the first browser and editor implementing URL, HTTP, and HTML.</td>
+                        </tr>
+                        <tr>
+                            <td>NCSA Mosaic</td>
+                            <td>1993</td>
+                            <td>NCSA (University of Illinois)</td>
+                            <td>Popularized graphical web navigation by rendering inline images alongside text.</td>
+                        </tr>
+                        <tr>
+                            <td>Netscape Navigator</td>
+                            <td>1994</td>
+                            <td>Netscape Communications</td>
+                            <td>Introduced client-side JavaScript and SSL encryption for secure web transactions.</td>
+                        </tr>
+                        <tr>
+                            <td>Internet Explorer</td>
+                            <td>1995</td>
+                            <td>Microsoft</td>
+                            <td>Integrated web browsing into the Windows operating system during the First Browser War.</td>
+                        </tr>
+                        <tr>
+                            <td>Mozilla Firefox</td>
+                            <td>2004</td>
+                            <td>Mozilla Foundation</td>
+                            <td>Restored open-source competition, tabbed browsing, and strict W3C standards compliance.</td>
+                        </tr>
+                        <tr>
+                            <td>Google Chrome</td>
+                            <td>2008</td>
+                            <td>Google</td>
+                            <td>Pioneered multi-process tab sandboxing and high-speed V8 JavaScript execution.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </main>
     </div>
 
-    <!-- Required Class Project Footer -->
     <footer id="site-footer">
         <p>
-            This website is a class project for 
-            <a href="https://ksuweb.github.io/IT3203/" target="_blank">IT 3203 Intro to Web Development</a> 
+            This website is a class project for
+            <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">IT 3203 Intro to Web Development</a>
             at Kennesaw State University.
         </p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
