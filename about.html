@@ -3,63 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Architecture | About</title>
-    <!-- Link to the single shared CSS file -->
+    <title>About the Author | Browsers, Servers, and Web Architecture</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Consistent Main Menu -->
     <header id="site-header">
-        <h1>Browsers, Servers, and Web Architecture</h1>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Foundations &amp; Web Types</a></li>
-                <li><a href="architecture.html">Request Architecture</a></li>
-                <li><a href="concepts.html">Key Concepts</a></li>
-                <li><a href="references.html">References</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="header-top-row">
+                <div>
+                    <h1>Browsers, Servers, and Web Architecture</h1>
+                    <p class="site-subtitle">IT 3203 Responsive Web Research Project</p>
+                </div>
+                <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav-menu">Menu</button>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul id="main-nav-menu" class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">Browser Evolution</a></li>
+                    <li><a href="architecture.html">Web Architecture</a></li>
+                    <li><a href="concepts.html">Key Concepts</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <div class="page-container">
         <main class="content-box">
-            <h2>About the Author &amp; Project</h2>
+            <h2>About the Author and Project Evolution</h2>
             <p>
                 <strong>Student Name:</strong> George Miley<br>
-                <strong>Course:</strong> IT 3203 – Intro to Web Development (Section W02)<br>
-                <strong>Institution:</strong> Kennesaw State University
+                <strong>Institution:</strong> Kennesaw State University<br>
+                <strong>Course:</strong> IT 3203 Intro to Web Development (Section W02)
             </p>
 
-            <h3>Academic &amp; Technical Profile</h3>
+            <h3>Academic and Technical Background</h3>
+            <p>
+                Classroom theory and hands-on technical implementation stand as complementary pillars of my Information Technology coursework at Kennesaw State University. While lectures provide the conceptual framework of networking protocols, client-server communication, and browser rendering pipelines, building and deploying a multi-page web application reinforces how those principles operate across real-world devices.
+            </p>
             <ul>
-                <li><strong>Academic Focus:</strong> Information Technology at Kennesaw State University.</li>
-                <li><strong>Web Development Skills:</strong> Semantic HTML5 markup, CSS3 Flexbox layout, GitHub Pages deployment, and version control.</li>
-                <li><strong>Core Areas of Study:</strong> Client-server networking, HTTP/HTTPS protocols, DNS resolution, and web application architecture.</li>
+                <li><strong>Degree Focus:</strong> Bachelor of Science in Information Technology at Kennesaw State University.</li>
+                <li><strong>Technical Skills:</strong> Semantic HTML5, Responsive CSS3 (Flexbox, Grid, and Media Queries), Client-Side JavaScript (DOM Manipulation and Form Validation), Git/GitHub Version Control, and Networking Fundamentals.</li>
+                <li><strong>Areas of Interest:</strong> Systems infrastructure, cloud architecture, network security, and resilient web systems.</li>
             </ul>
 
-            <h3>Purpose of This Milestone Project</h3>
+            <h3>Milestone Progression Summary</h3>
             <p>
-                This website stands as the Milestone #1 deliverable for IT 3203 Intro to Web Development. While 
-                future milestones will introduce client-side JavaScript form processing and responsive mobile design, 
-                this initial phase establishes the foundational HTML and CSS structure of the research site. By 
-                combining six interconnected HTML pages with a single shared stylesheet, the site demonstrates how 
-                static web files are authored at design time, hosted on a web server, and rendered in the browser.
+                Generally speaking, while all three project milestones share a unified research focus on web browsers and web architecture, each stage expanded the site's technical capabilities. Milestone #1 established the static HTML and CSS structural foundation; Milestone #2 introduced dynamic client-side interactivity through a timed JavaScript self-assessment quiz; and Milestone #3 refines the entire seven-page site with responsive layouts, mobile navigation controls, and cross-device viewport optimization.
             </p>
         </main>
     </div>
 
-    <!-- Required Class Project Footer -->
     <footer id="site-footer">
         <p>
-            This website is a class project for 
-            <a href="https://ksuweb.github.io/IT3203/" target="_blank">IT 3203 Intro to Web Development</a> 
+            This website is a class project for
+            <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">IT 3203 Intro to Web Development</a>
             at Kennesaw State University.
         </p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
