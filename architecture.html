@@ -3,91 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Architecture | Request Architecture</title>
-    <!-- Link to the single shared CSS file -->
+    <title>Web Architecture | Browsers, Servers, and Web Architecture</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Consistent Main Menu -->
     <header id="site-header">
-        <h1>Browsers, Servers, and Web Architecture</h1>
-        <nav>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="history.html">Foundations &amp; Web Types</a></li>
-                <li><a href="architecture.html">Request Architecture</a></li>
-                <li><a href="concepts.html">Key Concepts</a></li>
-                <li><a href="references.html">References</a></li>
-                <li><a href="quiz.html">Quiz</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+        <div class="header-inner">
+            <div class="header-top-row">
+                <div>
+                    <h1>Browsers, Servers, and Web Architecture</h1>
+                    <p class="site-subtitle">IT 3203 Responsive Web Research Project</p>
+                </div>
+                <button type="button" id="mobile-menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav-menu">Menu</button>
+            </div>
+            <nav aria-label="Main Navigation">
+                <ul id="main-nav-menu" class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="history.html">Browser Evolution</a></li>
+                    <li><a href="architecture.html" class="active">Web Architecture</a></li>
+                    <li><a href="concepts.html">Key Concepts</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <div class="page-container">
         <main class="content-box">
-            <h2>Client-Server Architecture &amp; Request Cycles</h2>
+            <h2>Simple Static Web vs. Dynamic Web Architecture</h2>
             <p>
-                Client-server architecture is a distributed application structure that partitions tasks and workloads 
-                between providers of a resource or service, called servers, and service requesters, called clients. 
-                In this environment, servers host resources and provide services, while client browsers act as 
-                consumers that request contents and services from the server. Both static and dynamic web systems 
-                begin their communication cycle in the same way: the browser determines the target server name from 
-                the web address and sends an HTTP GET request over the network.
+                Simple static websites and dynamic web applications stand as the two primary architectural paradigms of the World Wide Web, each providing the structure through which content reaches a user's screen. Both rely on a client-server exchange in which the browser transmits an HTTP request and renders the returned HTML response. From the perspective of the client browser, both models appear identical once the final HTML document arrives over the network.
+            </p>
+            <p>
+                However, the internal server mechanisms that produce those responses diverge sharply. A static website is famously straightforward, consisting of pre-written HTML and CSS files authored at design time. When a browser requests a static page, the web server simply locates the exact file on its disk and returns it unchanged. This direct threshold makes static delivery remarkably fast, secure, and reliable, which explains why static hosting remains ideal for informational publishing, documentation, and small business portals.
+            </p>
+            <p>
+                By contrast, a dynamic website is decidedly more complex in its server-side and client-side processing. Rather than returning a pre-built file from storage, the web server recognizes a server-side script extension (such as PHP, Python, Java, or .NET) and forwards the request to an application server. That application executes programming logic, queries relational databases or external JSON/XML services, and assembles a customized HTML document at run time before returning it to the browser. Although dynamic architecture entails higher server overhead and greater maintenance complexity, its strengths are that it makes web platforms responsive to individual user accounts, live search queries, and real-time e-commerce transactions.
             </p>
 
-            <!-- Required HTML Image Element -->
-            <h3>Client-Server Communication Model</h3>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Client-server-model.svg/640px-Client-server-model.svg.png" 
-                 alt="Diagram illustrating requests and responses between a client and a server" 
-                 height="240">
-            <p>
-                <em>Figure 1: Requests and responses serve as the communication messages sent between clients and servers.</em>
-            </p>
+            <!-- Responsive Image Diagram -->
+            <figure class="figure-box">
+                <img src="architecture-diagram.svg" alt="Diagram illustrating how a client browser sends an HTTP request to a web server and receives either a static file from disk or dynamically assembled HTML from an application and database tier.">
+                <figcaption class="figure-caption">
+                    Figure 1: Comparison of direct static file delivery versus multi-tier dynamic HTML assembly during an HTTP request-response cycle.
+                </figcaption>
+            </figure>
 
-            <h3>Contrasting the Static and Dynamic Request Cycles</h3>
-            <p>
-                Even greater differences are apparent in how the server fulfills requests under the two architectures. 
-                In regard to a static website, this procedure is intentionally direct: when the web server receives 
-                an HTTP GET request, it locates the root folder of the website on its hard drive, reads the requested 
-                HTML file from the disk, and sends the file contents back inside the HTTP response. Whenever website 
-                owners want to update the information, they upload a replacement file. This system favors simplicity 
-                and speed when content does not change very often.
-            </p>
-            <p>
-                By contrast, the dynamic request cycle is decidedly more accessible to frequent data changes. When 
-                the web server recognizes a dynamic file extension—such as an ASP.NET file—it calls the appropriate 
-                web application rather than returning the file directly. The web application reads the file, runs 
-                embedded programming instructions to load data from a database, and dynamically generates regular 
-                HTML to return to the web server, which then forwards the HTML payload to the browser.
-            </p>
-
-            <h3>Strengths and Weaknesses of Both Approaches</h3>
-            <p>
-                Although the dynamic request process clearly allows richer functionality and real-time updates, this 
-                increased capability entails advantages and disadvantages. The strengths are that it makes the 
-                website far more responsive to changing user data—such as updating a webmail inbox when an email is 
-                deleted—without manually writing new HTML files on the hard drive. On the negative side, dynamic 
-                architectures require three-tier server layers, database maintenance, and greater processing overhead, 
-                which can increase system complexity compared to static hosting. Generally speaking, while both static 
-                and dynamic cycles deliver standard HTML that the browser renders identically, they reflect strong 
-                contrasts in server-side processing: simplicity and speed are the hallmarks of the static cycle, 
-                while versatility and real-time data assembly are highlighted in the dynamic process. Both possess 
-                strengths and weaknesses, but together they give evidence of how web architecture balances stability 
-                with dynamic interaction.
-            </p>
+            <!-- Responsive Table Comparison -->
+            <h3>Architectural Comparison: Static Web vs. Dynamic Web</h3>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Architectural Dimension</th>
+                            <th>Simple / Static Web</th>
+                            <th>Dynamic Web</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Page Construction</td>
+                            <td>Authored at design time as complete HTML/CSS files.</td>
+                            <td>Assembled at run time (on the fly) per user request.</td>
+                        </tr>
+                        <tr>
+                            <td>Core Technologies</td>
+                            <td>Client-side HTML, CSS, and lightweight JavaScript.</td>
+                            <td>Client-side HTML/CSS/JS plus server-side PHP, Python, Java, or .NET.</td>
+                        </tr>
+                        <tr>
+                            <td>Content Sources</td>
+                            <td>Single source: static files stored on the web server disk.</td>
+                            <td>Multiple sources: databases, XML/JSON feeds, APIs, and executable code.</td>
+                        </tr>
+                        <tr>
+                            <td>Primary Strengths</td>
+                            <td>Simple deployment, minimal latency, and high stability.</td>
+                            <td>High functionality, personalization, and real-time data processing.</td>
+                        </tr>
+                        <tr>
+                            <td>Typical Use Cases</td>
+                            <td>Personal portfolios, academic projects, and small business sites.</td>
+                            <td>E-commerce platforms, search engines, learning management systems, and portals.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </main>
     </div>
 
-    <!-- Required Class Project Footer -->
     <footer id="site-footer">
         <p>
-            This website is a class project for 
-            <a href="https://ksuweb.github.io/IT3203/" target="_blank">IT 3203 Intro to Web Development</a> 
+            This website is a class project for
+            <a href="https://ksuweb.github.io/IT3203/" target="_blank" rel="noopener noreferrer">IT 3203 Intro to Web Development</a>
             at Kennesaw State University.
         </p>
     </footer>
 
+    <script src="script.js"></script>
 </body>
 </html>
